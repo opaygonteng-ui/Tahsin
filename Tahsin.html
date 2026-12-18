@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#167f72">
+<title>Belajar Hijaiyah - Tajwid Tahsin</title>
+
+<style>
+:root{
+ --green:#167f72;--mint:#e8f5f1;--ink:#20302e;
+ --muted:#657572;--line:#d7e5e1;--gold:#dca83d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f6;color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#126b61,#219889);color:white;text-align:center;padding:22px 12px}
+header h1{font-size:21px;margin:0 0 6px}
+header p{font-size:12px;margin:0}
+main{max-width:950px;margin:auto;padding:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:14px;box-shadow:0 4px 15px #00000008}
+h2{font-size:17px;margin:0 0 5px}
+.sub{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.letter{height:58px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc;font-size:30px;cursor:pointer;color:var(--ink)}
+.letter.active{background:var(--green);color:white}
+.letter:active{transform:scale(.96)}
+#detail{display:none}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.detail-title{display:flex;align-items:center;gap:12px}
+.big-letter{width:75px;height:75px;display:grid;place-items:center;background:var(--mint);color:var(--green);border-radius:15px;font-size:52px}
+.name{font-weight:bold;font-size:19px}
+.latin{font-size:12px;color:var(--muted)}
+.back{border:0;border-radius:10px;padding:10px 13px;background:var(--mint);color:var(--green);font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
+.tab{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 13px;font-size:12px;white-space:nowrap;cursor:pointer}
+.tab.active{background:var(--green);color:white}
+.section{display:none}
+.section.active{display:block}
+.stage{position:relative;width:min(100%,570px);height:570px;margin:12px auto;background:radial-gradient(circle,#f8fbfa 0 25%,#e8f5f1 26%,transparent 27%);border-radius:20px}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:145px;height:145px;border-radius:50%;border:7px double #9aaba6;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;box-shadow:0 4px 15px #00000015}
+.center .arabic{font-size:85px;line-height:1}
+.center small{font-size:10px;font-weight:bold;color:var(--muted)}
+.trait{position:absolute;transform:translate(-50%,-50%);width:125px;min-height:100px;border:2px solid #c4d8d2;border-radius:45% 45% 15px 15px;background:white;text-align:center;padding:8px 5px;box-shadow:0 3px 10px #00000010}
+.trait .ar{display:block;color:var(--green);font-size:25px}
+.trait strong{font-size:11px;display:block}
+.trait small{display:block;font-size:9px;color:var(--muted);line-height:1.3;margin-top:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:8px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:4px}
+.makhraj{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:13px;background:#f4f8f7;margin-top:10px}
+.makhraj b{display:block;font-size:14px;margin-bottom:5px}
+.makhraj span{font-size:12px;color:var(--muted);line-height:1.6}
+.info{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.info h3{font-size:13px;color:var(--green);margin:0 0 7px}
+.info p{font-size:12px;line-height:1.6;margin:0}
+.condition{background:#fff9eb;border:1px solid #efdbac;border-radius:12px;padding:12px;margin-top:12px}
+.condition-item{border-bottom:1px solid #eee0bd;padding:8px 0}
+.condition-item:last-child{border:0}
+.condition-item b{font-size:12px;display:block}
+.condition-item p{font-size:11px;line-height:1.5;margin:4px 0;color:#655b45}
+.examples{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.example{background:var(--mint);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:27px}
+.badge{display:inline-block;background:#e8f5f1;color:var(--green);padding:5px 9px;border-radius:7px;font-size:10px;font-weight:bold;margin:3px 3px 3px 0}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}
+.letter-navigation{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.nav-btn{border:1px solid var(--line);background:#f4f8f7;color:var(--green);padding:12px 8px;border-radius:12px;cursor:pointer;font-weight:bold;font-size:12px}
+.nav-btn:active{transform:scale(.98)}
+.nav-btn span{display:block;font-size:21px;margin-bottom:3px}
+.nav-btn small{display:block;font-size:10px;font-weight:normal;color:var(--muted);margin-top:4px}
+.group-label{text-align:center;font-size:11px;color:var(--muted);margin:10px 0}
+.practice-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.level-btn{border:1px solid var(--line);background:#f7faf9;color:var(--ink);padding:12px 5px;border-radius:11px;cursor:pointer;font-weight:bold;font-size:12px}
+.level-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.level-btn small{display:block;font-size:10px;font-weight:normal;margin-top:4px;opacity:.8}
+.practice-card{background:#f8fbfa;border:1px solid var(--line);border-radius:15px;padding:18px 12px;margin-top:10px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.practice-title{font-size:13px;font-weight:bold;color:var(--green);margin-bottom:15px}
+.practice-text{font-size:30px;line-height:2;text-align:center;white-space:pre-line;direction:rtl;width:100%;overflow-wrap:anywhere}
+.practice-description{text-align:center;font-size:11px;color:var(--muted);line-height:1.6;margin-top:13px}
+.practice-controls{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.practice-controls button{border:1px solid var(--line);background:var(--mint);color:var(--green);padding:10px 14px;border-radius:9px;font-weight:bold;cursor:pointer}
+footer{text-align:center;font-size:11px;color:#82908c;padding:15px}
+@media(max-width:520px){
+ main{padding:10px}
+ .letters{grid-template-columns:repeat(5,1fr);gap:7px}
+ .letter{height:55px}
+ .stage{height:470px}
+ .trait{width:103px;min-height:88px;padding:6px 3px}
+ .trait .ar{font-size:22px}
+ .trait strong{font-size:10px}
+ .trait small{font-size:8px}
+ .center{width:115px;height:115px}
+ .center .arabic{font-size:68px}
+ .practice-text{font-size:26px}
+}
+@media(max-width:370px){
+ .stage{height:420px}
+ .trait{width:94px;min-height:82px}
+ .center{width:103px;height:103px}
+ .center .arabic{font-size:60px}
+ .practice-text{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>Belajar Huruf Hijaiyah</h1>
+ <p>Panduan Tajwid · Makhraj · Sifat Huruf · Tahsin</p>
+</header>
+
+<main>
+<section class="panel" id="home">
+ <h2>Seluruh Huruf Hijaiyah</h2>
+ <p class="sub">Pilih salah satu huruf untuk mempelajari makhraj dan sifatnya.</p>
+ <div class="letters" id="letters" dir="rtl"></div>
+ <p class="note">Pilih huruf, kemudian gunakan tombol sebelumnya dan selanjutnya untuk mempelajari huruf yang memiliki kemiripan pelafalan.</p>
+</section>
+
+<section class="panel" id="detail">
+ <div class="detail-head">
+  <div class="detail-title">
+   <div class="big-letter arabic" id="bigLetter"></div>
+   <div>
+    <div class="name" id="letterName"></div>
+    <div class="latin" id="letterNumber"></div>
+   </div>
+  </div>
+  <button class="back" onclick="showHome()">← Semua Huruf</button>
+ </div>
+
+ <div class="group-label" id="groupLabel"></div>
+
+ <div class="letter-navigation">
+  <button class="nav-btn" onclick="navigateLetter(-1)">
+   <span>← Sebelumnya</span>
+   <b id="previousLetter" class="arabic"></b>
+   <small id="previousName"></small>
+  </button>
+  <button class="nav-btn" onclick="navigateLetter(1)">
+   <span>Selanjutnya →</span>
+   <b id="nextLetter" class="arabic"></b>
+   <small id="nextName"></small>
+  </button>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" onclick="changeTab('diagram',this)">Diagram Sifat</button>
+  <button class="tab" onclick="changeTab('makhraj',this)">Makhraj</button>
+  <button class="tab" onclick="changeTab('condition',this)">Sifat Kondisional</button>
+  <button class="tab" onclick="changeTab('practice',this)">Latihan</button>
+ </div>
+
+ <div class="section active" id="diagram">
+  <p class="sub">Sifat asli atau sifat lazimah huruf.</p>
+  <div class="legend"><span><i class="dot"></i>Sifat lazimah</span></div>
+  <div class="stage" id="stage">
+   <div class="center">
+    <span class="arabic" id="centerLetter"></span>
+    <small>SIFAT HURUF</small>
+   </div>
+  </div>
+  <div class="info">
+   <h3>Daftar sifat lazimah</h3>
+   <div id="traitList"></div>
+  </div>
+ </div>
+
+ <div class="section" id="makhraj">
+  <div class="makhraj">
+   <div style="font-size:27px">◉</div>
+   <div>
+    <b id="makhrajTitle"></b>
+    <span id="makhrajDesc"></span>
+   </div>
+  </div>
+  <div class="info"><h3>Cara pengucapan</h3><p id="how"></p></div>
+  <div class="info"><h3>Perhatian saat tahsin</h3><p id="tip"></p></div>
+ </div>
+
+ <div class="section" id="condition">
+  <p class="sub">Sifat atau hukum yang tampak ketika huruf memenuhi kondisi tertentu.</p>
+  <div class="condition" id="conditionList"></div>
+ </div>
+
+ <div class="section" id="practice">
+  <h3 style="font-size:14px">Latihan membaca huruf</h3>
+  <p class="sub">Latihan dibagi menjadi tiga tingkat. Mulailah dari tingkat pertama, kemudian lanjutkan secara bertahap.</p>
+
+  <div class="practice-levels">
+   <button class="level-btn active" onclick="setLevel(1)">Tingkat 1<small>Pengenalan</small></button>
+   <button class="level-btn" onclick="setLevel(2)">Tingkat 2<small>Harakat</small></button>
+   <button class="level-btn" onclick="setLevel(3)">Tingkat 3<small>Rangkaian</small></button>
+  </div>
+
+  <div class="practice-card">
+   <div class="practice-title" id="practiceTitle">TINGKAT 1</div>
+   <div class="practice-text arabic" id="practiceText" dir="rtl"></div>
+   <div class="practice-description" id="practiceDescription"></div>
+  </div>
+
+  <div class="practice-controls">
+   <button onclick="changeLevel(-1)">← Sebelumnya</button>
+   <button onclick="changeLevel(1)">Selanjutnya →</button>
+  </div>
+
+  <div class="info"><h3>Petunjuk latihan</h3><p id="practiceTip"></p></div>
+  <div class="info"><h3>Perhatikan perbedaan</h3><p id="compare"></p></div>
+ </div>
+
+ <p class="note">
+  Catatan: Materi ini merupakan ringkasan pengenalan sifat dan makhraj.
+  Pembelajaran pelafalan tetap membutuhkan talaqqi dan musyafahah
+  dengan guru Al-Qur'an.
+ </p>
+</section>
+</main>
+
+<footer>Belajar sedikit demi sedikit, lalu praktikkan dengan benar.</footer>
+
+<script>
+
+// =====================================
+// 1. KAMUS SIFAT
+// =====================================
+
+const traits={
+ hams:["هَمْس","Hams","Napas mengalir ketika huruf diucapkan."],
+ jahr:["جَهْر","Jahr","Napas tertahan atau tidak mengalir bebas."],
+ shiddah:["شِدَّة","Syiddah","Suara tertahan ketika makhraj tertutup."],
+ tawassut:["تَوَسُّط","Tawassut","Suara berada di antara tertahan dan mengalir."],
+ rikhwah:["رِخْوَة","Rikhwah","Suara mengalir ketika huruf diucapkan."],
+ istifal:["اِسْتِفَال","Istifal","Pangkal lidah tidak terangkat ke langit-langit."],
+ istiala:["اِسْتِعْلَاء","Isti'la","Pangkal lidah terangkat sehingga huruf memiliki sifat tebal."],
+ infitah:["اِنْفِتَاح","Infitah","Tidak terjadi perlekatan bagian besar lidah dengan langit-langit."],
+ itbaq:["إِطْبَاق","Itbaq","Lidah mendekat dan melekat pada langit-langit."],
+ ishmat:["إِصْمَات","Ishmat","Sifat kelompok huruf selain huruf idzlaq."],
+ idzlaq:["إِذْلَاق","Idzlaq","Sifat kelompok huruf ف ر م ن ل ب."],
+ safir:["صَفِير","Safir","Suara desis atau siulan yang kuat."],
+ qalqalah:["قَلْقَلَة","Qalqalah","Pantulan suara pada huruf ق ط ب ج د ketika sukun."],
+ lin:["لِين","Lin","Suara lunak pada و atau ي yang sukun setelah fathah."],
+ inhiraf:["اِنْحِرَاف","Inhiraf","Suara condong dari makhraj asalnya."],
+ takrir:["تَكْرِير","Takrir","Potensi getaran pada ujung lidah ketika mengucapkan ر."],
+ tafashshi:["تَفَشِّي","Tafasysyi","Suara menyebar di rongga mulut. Khusus huruf ش."],
+ istitalah:["اِسْتِطَالَة","Istithalah","Suara memanjang sepanjang tepi lidah. Khusus ض."],
+ ghunnah:["غُنَّة","Ghunnah","Suara dengung yang keluar melalui rongga hidung."]
+};
+
+// =====================================
+// 2. KELOMPOK SIFAT
+// =====================================
+
+const groups={
+ hams:"فحثه شخص سكت".replaceAll(" ","").split(""),
+ shiddah:"أجد قط بكت".replaceAll(" ","").split(""),
+ tawassut:"لن عمر".replaceAll(" ","").split(""),
+ istiala:"خص ضغط قظ".replaceAll(" ","").split(""),
+ itbaq:"ص ض ط ظ".split(" "),
+ idzlaq:"فر من لب".replaceAll(" ","").split(""),
+ safir:["ص","ز","س"],
+ qalqalah:["ق","ط","ب","ج","د"],
+ lin:["و","ي"],
+ inhiraf:["ل","ر"],
+ takrir:["ر"],
+ tafashshi:["ش"],
+ istitalah:["ض"],
+ ghunnah:["م","ن"]
+};
+
+// =====================================
+// 3. DATA MAKHRAJ
+// =====================================
+
+const data=[
+["ا","Alif","Alif mad","Rongga mulut (al-jauf)","Alif mad didahului huruf berharakat fathah dan dibaca panjang.","Alif bukan hamzah. Perhatikan panjang mad asli dua harakat.","Alif mad mengikuti ketebalan atau ketipisan huruf sebelumnya."],
+["ء","Hamzah","Hamzah","Tenggorokan paling dalam (aqshal halq)","Suara keluar dari pangkal tenggorokan dengan tekanan yang jelas.","Jangan menghilangkan bunyi hamzah.","Bedakan hamzah dengan alif mad."],
+["ب","Ba","Bā","Kedua bibir","Kedua bibir dirapatkan kemudian dilepaskan.","Jangan menambahkan bunyi m.","Bedakan ba dengan mim."],
+["ت","Ta","Tā","Ujung lidah dengan pangkal gigi seri atas","Ujung lidah menyentuh pangkal gigi seri atas.","Jangan dibaca tebal.","Bedakan ta dengan tha."],
+["ث","Tsa","Tsā","Ujung lidah dengan ujung gigi seri atas","Ujung lidah sedikit keluar di antara gigi.","Alirkan suara dan napas.","Bedakan tsa dengan sin."],
+["ج","Jim","Jīm","Tengah lidah dengan langit-langit","Tengah lidah menyentuh langit-langit.","Lepaskan suara dengan jelas.","Bedakan jim dengan zai."],
+["ح","Ha (ح)","Ḥā","Tengah tenggorokan","Suara gesekan keluar dari tengah tenggorokan.","Jangan mengubahnya menjadi ه.","Ha ini lebih dalam daripada ه."],
+["خ","Kha","Khā","Tenggorokan bagian atas","Suara gesekan keluar dari tenggorokan atas.","Jaga suara tetap tebal.","Bedakan kha dengan ha."],
+["د","Dal","Dāl","Ujung lidah dengan pangkal gigi seri atas","Ujung lidah menyentuh pangkal gigi atas.","Lepaskan dengan jelas.","Bedakan dal dengan dzal."],
+["ذ","Dzal","Dhāl","Ujung lidah dengan ujung gigi seri atas","Ujung lidah sedikit keluar menyentuh ujung gigi.","Jangan mengubahnya menjadi ز.","Bedakan dzal dengan dal."],
+["ر","Ra","Rā","Ujung lidah dekat gusi gigi seri atas","Ujung lidah mendekati gusi atas.","Jangan menggetarkan lidah berlebihan.","Perhatikan hukum tafkhim dan tarqiq."],
+["ز","Zai","Zāy","Ujung lidah dekat gigi seri bawah","Udara melewati celah gigi sehingga terdengar desis.","Jaga desis tetap jelas.","Bedakan zai dengan dzal."],
+["س","Sin","Sīn","Ujung lidah dekat gigi seri bawah","Udara mengalir melalui celah sempit di depan lidah.","Jangan dibuat tebal.","Bedakan sin dengan shad."],
+["ش","Syin","Syīn","Tengah lidah dengan langit-langit","Tengah lidah terangkat dan suara menyebar.","Perhatikan sifat tafasysyi.","Bedakan syin dengan sin."],
+["ص","Shad","Ṣād","Ujung lidah dekat gigi seri bawah","Makhraj seperti sin tetapi pangkal lidah terangkat.","Pertahankan ketebalan huruf.","Bedakan shad dengan sin."],
+["ض","Dhad","Ḍād","Sisi tepi lidah dengan geraham atas","Salah satu sisi lidah menyentuh geraham atas.","Alirkan suara sepanjang tepi lidah.","Perhatikan sifat istithalah."],
+["ط","Tha","Ṭā","Ujung lidah dengan pangkal gigi seri atas","Ujung lidah menyentuh pangkal gigi atas dengan pangkal lidah terangkat.","Jangan dibaca tipis.","Bedakan tha dengan ta."],
+["ظ","Zha","Ẓā","Ujung lidah dengan ujung gigi seri atas","Ujung lidah sedikit keluar di antara gigi.","Pertahankan suara tebal.","Bedakan zha dengan dzal."],
+["ع","Ain","'Ayn","Tengah tenggorokan","Suara berasal dari tengah tenggorokan.","Jangan menghilangkan bunyi ain.","Bedakan ain dengan hamzah."],
+["غ","Ghain","Ghayn","Tenggorokan bagian atas","Suara gesekan dari tenggorokan atas.","Jaga karakter suara jahr.","Bedakan ghain dengan kha."],
+["ف","Fa","Fā","Bibir bawah bagian dalam dengan ujung gigi atas","Gigi atas menyentuh bibir bawah.","Jangan menggigit bibir terlalu kuat.","Bedakan fa dengan ba."],
+["ق","Qaf","Qāf","Pangkal lidah dengan langit-langit lunak","Pangkal lidah menyentuh bagian belakang langit-langit.","Jangan mengubahnya menjadi ك.","Qaf lebih belakang dan tebal."],
+["ك","Kaf","Kāf","Pangkal lidah dengan langit-langit","Pangkal lidah menyentuh langit-langit sedikit lebih depan daripada ق.","Jangan dibaca terlalu belakang.","Bedakan kaf dengan qaf."],
+["ل","Lam","Lām","Tepi depan lidah dengan gusi gigi atas","Tepi depan lidah menyentuh gusi atas.","Perhatikan lam pada lafaz Allah.","Lam lafaz Allah memiliki hukum tafkhim atau tarqiq."],
+["م","Mim","Mīm","Kedua bibir","Kedua bibir dirapatkan dengan lembut.","Perhatikan suara ghunnah.","Dengung berasal dari rongga hidung."],
+["ن","Nun","Nūn","Ujung lidah dengan gusi gigi atas","Ujung lidah menyentuh gusi atas.","Perhatikan suara ghunnah.","Dengung berasal dari rongga hidung."],
+["و","Wau","Wāw","Kedua bibir","Kedua bibir dibulatkan tanpa menutup rapat.","Bedakan wau mad dan wau lin.","Perhatikan kondisi sukun."],
+["ه","Ha (ه)","Hā","Tenggorokan paling dalam","Napas keluar ringan dari pangkal tenggorokan.","Jangan mengubahnya menjadi ح.","Ha ini lebih ringan."],
+["ي","Ya","Yā","Tengah lidah dengan langit-langit","Tengah lidah terangkat ke langit-langit.","Bedakan ya mad dan ya lin.","Perhatikan kondisi sukun."]
+];
+
+// =====================================
+// 4. TEMPAT MENGISI TEKS LATIHAN TINGKAT 3
+// =====================================
+
+// CUKUP ISI TEKS ARAB DI DALAM TANDA KUTIP.
+// Jangan menghapus tanda kutip atau koma.
+// Jika belum diisi, aplikasi akan menampilkan pesan
+// bahwa materi Tingkat 3 belum dimasukkan.
+
+const practiceLevel3={
+  "ا":"اَ اِ اُ أَ - اَا اِيْ اُوْ أَ - اُوْ اَنْ اَنِ اَأْنَ",
+  "ب":"بَ بِ بُ أَبْ - بَا بِيْ بُوْ أَبْ - بُوْ بَنْ بَنِ بَبْنَ مِنَ الْمُبْنِ مَبِيْبًا بَنِبًا",
+  "ت":"تَ تِ تُ أَتْ - تَا تِيْ تُوْ أَتْ - تُوْ تَنْ تَنِ تَتْنَ مِنَ الْمُتْنِ مَتِيْتًا تَنِتًا",
+  "ث":"ثَ ثِ ثُ أَثْ - ثَا ثِيْ ثُوْ أَثْ - ثُوْ ثَنْ ثَنِ ثَثْنَ مِنَ الْمُثْنِ مَثِيْثًا ثَنِثًا",
+  "ج":"جَ جِ جُ أَجْ - جَا جِيْ جُوْ أَجْ - جُوْ جَنْ جَنِ جَجْنَ مِنَ الْمُجْنِ مَجِيْجًا جَنِجًا",
+  "ح":"حَ حِ حُ أَحْ - حَا حِيْ حُوْ أَحْ - حُوْ حَنْ حَنِ حَحْنَ مِنَ الْمُحْنِ مَحِيْحًا حَنِحًا",
+  "خ":"خَ خِ خُ أَخْ - خَا خِيْ خُوْ أَخْ - خُوْ خَنْ خَنِ خَخْنَ مِنَ الْمُخْنِ مَخِيْخًا خَنِخًا",
+  "د":"دَ دِ دُ أَدْ - دَا دِيْ دُوْ أَدْ - دُوْ دَنْ دَنِ دَدْنَ مِنَ الْمُدْنِ مَدِيْدًا دَنِدًا",
+  "ذ":"ذَ ذِ ذُ أَذْ - ذَا ذِيْ ذُوْ أَذْ - ذُوْ ذَنْ ذَنِ ذَذْنَ مِنَ الْمُذْنِ مَذِيْذًا ذَنِذًا",
+  "ر":"رَ رِ رُ أَرْ - رَا رِيْ رُوْ أَرْ - رُوْ رَنْ رَنِ رَرْنَ مِنَ الْمُرْنِ مَرِيْرًا رَنِرًا",
+  "ز":"زَ زِ زُ أَزْ - زَا زِيْ زُوْ أَزْ - زُوْ زَنْ زَنِ زَزْنَ مِنَ الْمُزْنِ مَزِيْزًا زَنِزًا",
+  "س":"سَ سِ سُ أَسْ - سَا سِيْ سُوْ أَسْ - سُوْ سَنْ سَنِ سَسْنَ مِنَ الْمُسْنِ مَسِيْسًا سَنِسًا",
+  "ش":"شَ شِ شُ أَشْ - شَا شِيْ شُوْ أَشْ - شُوْ شَنْ شَنِ شَشْنَ مِنَ الْمُشْنِ مَشِيْشًا شَنِشًا",
+  "ص":"صَ صِ صُ أَصْ - صَا صِيْ صُوْ أَصْ - صُوْ صَنْ صَنِ صَصْنَ مِنَ الْمُصْنِ مَصِيْصًا صَنِصًا",
+  "ض":"ضَ ضِ ضُ أَضْ - ضَا ضِيْ ضُوْ أَضْ - ضُوْ ضَنْ ضَنِ ضَضْنَ مِنَ الْمُضْنِ مَضِيْضًا ضَنِضًا",
+  "ط":"طَ طِ طُ أَطْ - طَا طِيْ طُوْ أَطْ - طُوْ طَنْ طَنِ طَطْنَ مِنَ الْمُطْنِ مَطِيْطًا طَنِطًا",
+  "ظ":"ظَ ظِ ظُ أَظْ - ظَا ظِيْ ظُوْ أَظْ - ظُوْ ظَنْ ظَنِ ظَظْنَ مِنَ الْمُظْنِ مَظِيْظًا ظَنِظًا",
+  "ع":"عَ عِ عُ أَعْ - عَا عِيْ عُوْ أَعْ - عُوْ عَنْ عَنِ عَعْنَ مِنَ الْمُعْنِ مَعِيْعًا عَنِعًا",
+  "غ":"غَ غِ غُ أَغْ - غَا غِيْ غُوْ أَغْ - غُوْ غَنْ غَنِ غَغْنَ مِنَ الْمُغْنِ مَغِيْغًا غَنِغًا",
+  "ف":"فَ فِ فُ أَفْ - فَا فِيْ فُوْ أَفْ - فُوْ فَنْ فَنِ فَفْنَ مِنَ الْمُفْنِ مَفِيْفًا فَنِفًا",
+  "ق":"قَ قِ قُ أَقْ - قَا قِيْ قُوْ أَقْ - قُوْ قَنْ قَنِ قَقْنَ مِنَ الْمُقْنِ مَقِيْقًا قَنِقًا",
+  "ك":"كَ كِ كُ أَكْ - كَا كِيْ كُوْ أَكْ - كُوْ كَنْ كَنِ كَكْنَ مِنَ الْمُكْنِ مَكِيْكًا كَنِكًا",
+  "ل":"لَ لِ لُ أَلْ - لَا لِيْ لُوْ أَلْ - لُوْ لَنْ لَنِ لَلْنَ مِنَ الْمُلْنِ مَلِيْلًا لَنِلًا",
+  "م":"مَ مِ مُ أَمْ - مَا مِيْ مُوْ أَمْ - مُوْ مَنْ مَنِ مَمْنَ مِنَ الْمُمْنِ مَمِيْمًا مَنِمًا",
+  "ن":"نَ نِ نُ أَنْ - نَا نِيْ نُوْ أَنْ - نُوْ نَنْ نَنِ نَنْنَ مِنَ الْمُنْنِ مَنِيْنًا نَنِنًا",
+  "و":"وَ وِ وُ أَوْ - وَا وِيْ وُوْ أَوْ - وُوْ وَنْ وَنِ وَوْنَ مِنَ الْمُوْنِ مَوِيْوًا وَنِوًا",
+  "ه":"هَ هِ هُ أَهْ - هَا هِيْ هُوْ أَهْ - هُوْ هَنْ هَنِ هَهْنَ مِنَ الْمُهْنِ مَهِيْهًا هَنِهًا",
+  "ء":"ءَ ءِ ءُ أَءْ - ءَا ءِيْ ءُوْ أَءْ - ءُوْ ءَنْ ءَنِ ءَءْنَ",
+  "ي":"يَ يِ يُ أَيْ - يَا يِيْ يُوْ أَيْ - يُوْ يَنْ يَنِ يَيْنَ مِنَ الْمُيْنِ مَيِيْيًا يَنِيًا"
+
+};
+
+// =====================================
+// 5. SISTEM MATERI LATIHAN OTOMATIS
+// =====================================
+
+function getPractice(letter,level){
+
+ if(level===1){
+  return {
+   title:"Tingkat 1 — Pengenalan huruf",
+   text:letter,
+   description:"Kenali bentuk huruf dan latih pengucapannya."
+  };
+ }
+
+ if(level===2){
+  return {
+   title:"Tingkat 2 — Harakat",
+   text:letter+"َ   "+letter+"ِ   "+letter+"ُ   "+letter+"ْ",
+   description:"Latih pengucapan huruf dengan fathah, kasrah, dhammah, dan sukun."
+  };
+ }
+
+ if(level===3){
+  const customText=practiceLevel3[letter];
+
+  if(customText && customText.trim()!==""){
+   return {
+    title:"Tingkat 3 — Rangkaian bacaan",
+    text:customText,
+    description:"Baca rangkaian secara perlahan dan jelas."
+   };
+  }
+
+  return {
+   title:"Tingkat 3 — Rangkaian bacaan",
+   text:"Materi khusus belum dimasukkan",
+   description:"Silakan masukkan teks latihan Tingkat 3 untuk huruf "+letter+" pada bagian practiceLevel3."
+  };
+ }
+}
+
+// =====================================
+// 6. KELOMPOK NAVIGASI PELAFALAN
+// =====================================
+
+const pronunciationGroups=[
+ {name:"Kelompok huruf tenggorokan",letters:["ء","ه","ع","ح","غ","خ"]},
+ {name:"Kelompok pangkal lidah",letters:["ق","ك"]},
+ {name:"Kelompok tengah lidah",letters:["ج","ش","ي"]},
+ {name:"Kelompok tepi lidah",letters:["ض","ل"]},
+ {name:"Kelompok ujung lidah dan gigi",letters:["ت","د","ط","ث","ذ","ظ"]},
+ {name:"Kelompok huruf desis",letters:["ص","ز","س"]},
+ {name:"Kelompok huruf bibir",letters:["ف","ب","م","و"]},
+ {name:"Kelompok khusus",letters:["ر","ن","ا"]}
+];
+
+function getNavigationGroup(letter){
+ return pronunciationGroups.find(g=>g.letters.includes(letter));
+}
+
+// =====================================
+// 7. MENGHITUNG SIFAT ASLI
+// =====================================
+
+function getTraits(letter){
+
+ if(letter==="ا")return [];
+
+ const result=[];
+ function add(key){
+  if(!result.includes(key))result.push(key);
+ }
+
+ if(groups.hams.includes(letter))add("hams");
+ else add("jahr");
+
+ if(groups.shiddah.includes(letter)||letter==="ء")add("shiddah");
+ else if(groups.tawassut.includes(letter))add("tawassut");
+ else add("rikhwah");
+
+ if(groups.istiala.includes(letter))add("istiala");
+ else add("istifal");
+
+ if(groups.itbaq.includes(letter))add("itbaq");
+ else add("infitah");
+
+ if(groups.idzlaq.includes(letter))add("idzlaq");
+ else add("ishmat");
+
+ [
+  "safir","qalqalah","inhiraf",
+  "takrir","tafashshi","istitalah","ghunnah"
+ ].forEach(key=>{
+  if(groups[key].includes(letter))add(key);
+ });
+
+ return result;
+}
+
+// =====================================
+// 8. SIFAT KONDISIONAL
+// =====================================
+
+function getConditions(letter){
+
+ const result=[];
+
+ if(groups.qalqalah.includes(letter)){
+  result.push([
+   "Qalqalah","قَلْقَلَة",
+   "Muncul ketika huruf ق ط ب ج د berada dalam keadaan sukun. Pantulan semakin kuat ketika waqaf pada akhir kata."
+  ]);
+ }
+
+ if(groups.lin.includes(letter)){
+  result.push([
+   "Huruf Lin","لِين",
+   "Terjadi apabila و atau ي sukun didahului fathah. Contoh: خَوْفٌ dan بَيْتٌ."
+  ]);
+ }
+
+ if(letter==="ا"){
+  result.push([
+   "Mad Thabi'i","مَدّ طَبِيعِيّ",
+   "Alif sukun didahului fathah. Dibaca panjang dua harakat."
+  ]);
+ }
+
+ if(letter==="و"){
+  result.push([
+   "Mad dan Lin","مَدّ / لِين",
+   "Wau sukun didahului dhammah menjadi huruf mad. Jika didahului fathah menjadi huruf lin."
+  ]);
+ }
+
+ if(letter==="ي"){
+  result.push([
+   "Mad dan Lin","مَدّ / لِين",
+   "Ya sukun didahului kasrah menjadi huruf mad. Jika didahului fathah menjadi huruf lin."
+  ]);
+ }
+
+ if(letter==="ر"){
+  result.push([
+   "Tafkhim dan Tarqiq","تَفْخِيم / تَرْقِيق",
+   "Ra dapat dibaca tebal atau tipis berdasarkan harakat dan kondisi tertentu."
+  ]);
+ }
+
+ if(letter==="ل"){
+  result.push([
+   "Lam Lafaz Allah","لَامُ الله",
+   "Lam pada lafaz Allah dibaca tebal setelah fathah atau dhammah, dan tipis setelah kasrah."
+  ]);
+ }
+
+ if(["ص","ض","ط","ظ","ق","غ","خ"].includes(letter)){
+  result.push([
+   "Tafkhim","تَفْخِيم",
+   "Huruf isti'la memiliki sifat dasar tebal. Tingkat ketebalannya dapat dipengaruhi harakat."
+  ]);
+ }
+
+ if(letter==="م"||letter==="ن"){
+  result.push([
+   "Ghunnah dalam hukum bacaan","غُنَّة",
+   "Dengung dapat memiliki kadar berbeda sesuai hukum bacaan, seperti ikhfa, idgham, dan tasydid."
+  ]);
+ }
+
+ if(result.length===0){
+  result.push([
+   "Tidak ada hukum khusus tambahan","—",
+   "Tetap perhatikan harakat, sukun, tasydid, dan posisi huruf dalam kalimat."
+  ]);
+ }
+
+ return result;
+}
+
+// =====================================
+// 9. MEMBUAT DAFTAR HURUF
+// =====================================
+
+const letters=document.getElementById("letters");
+
+data.forEach((item,index)=>{
+ const button=document.createElement("button");
+ button.className="letter arabic";
+ button.textContent=item[0];
+ button.type="button";
+ button.onclick=()=>showDetail(index);
+ button.setAttribute("aria-label",item[1]);
+ letters.appendChild(button);
+});
+
+// =====================================
+// 10. NAVIGASI SEBELUMNYA / SELANJUTNYA
+// =====================================
+
+function updateNavigation(letter){
+
+ const group=getNavigationGroup(letter);
+ const position=group.letters.indexOf(letter);
+
+ const previous=group.letters[
+  (position-1+group.letters.length)%group.letters.length
+ ];
+
+ const next=group.letters[
+  (position+1)%group.letters.length
+ ];
+
+ const previousData=data.find(x=>x[0]===previous);
+ const nextData=data.find(x=>x[0]===next);
+
+ document.getElementById("groupLabel").textContent=
+  group.name+" · "+(position+1)+" dari "+group.letters.length;
+
+ document.getElementById("previousLetter").textContent=previous;
+ document.getElementById("previousName").textContent=previousData[1];
+
+ document.getElementById("nextLetter").textContent=next;
+ document.getElementById("nextName").textContent=nextData[1];
+}
+
+function navigateLetter(direction){
+
+ const current=document.getElementById("bigLetter").textContent;
+ const group=getNavigationGroup(current);
+ const position=group.letters.indexOf(current);
+
+ const newPosition=
+  (position+direction+group.letters.length)%group.letters.length;
+
+ const newLetter=group.letters[newPosition];
+ const index=data.findIndex(x=>x[0]===newLetter);
+
+ if(index!==-1)showDetail(index);
+}
+
+// =====================================
+// 11. PINDAH TAB
+// =====================================
+
+function changeTab(id,button){
+
+ document.querySelectorAll(".section").forEach(el=>{
+  el.classList.remove("active");
+ });
+
+ document.querySelectorAll(".tab").forEach(el=>{
+  el.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+}
+
+// =====================================
+// 12. SISTEM TINGKAT LATIHAN
+// =====================================
+
+let currentPracticeLevel=1;
+let currentPracticeLetter="ا";
+
+function renderPractice(){
+
+ const item=getPractice(currentPracticeLetter,currentPracticeLevel);
+
+ document.getElementById("practiceTitle").textContent=item.title;
+ document.getElementById("practiceText").textContent=item.text;
+ document.getElementById("practiceDescription").textContent=item.description;
+
+ document.querySelectorAll(".level-btn").forEach((button,index)=>{
+  button.classList.toggle("active",index+1===currentPracticeLevel);
+ });
+}
+
+function setLevel(level){
+ currentPracticeLevel=level;
+ renderPractice();
+}
+
+function changeLevel(value){
+
+ currentPracticeLevel+=value;
+
+ if(currentPracticeLevel<1)currentPracticeLevel=1;
+ if(currentPracticeLevel>3)currentPracticeLevel=3;
+
+ renderPractice();
+}
+
+// =====================================
+// 13. HALAMAN UTAMA
+// =====================================
+
+function showHome(){
+
+ document.getElementById("detail").style.display="none";
+ document.getElementById("home").style.display="block";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// =====================================
+// 14. MENAMPILKAN DETAIL HURUF
+// =====================================
+
+function showDetail(index){
+
+ const x=data[index];
+ const letter=x[0];
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("detail").style.display="block";
+
+ document.querySelectorAll(".letter").forEach((b,i)=>{
+  b.classList.toggle("active",i===index);
+ });
+
+ document.getElementById("bigLetter").textContent=letter;
+ document.getElementById("centerLetter").textContent=letter;
+ document.getElementById("letterName").textContent=x[1];
+
+ document.getElementById("letterNumber").textContent=
+  "Huruf ke-"+(index+1)+" dari 29";
+
+ updateNavigation(letter);
+
+ document.getElementById("makhrajTitle").textContent=x[3];
+ document.getElementById("makhrajDesc").textContent=
+  "Tempat keluarnya huruf "+x[1]+".";
+
+ document.getElementById("how").textContent=x[4];
+ document.getElementById("tip").textContent=x[5];
+
+ const list=getTraits(letter);
+ const traitList=document.getElementById("traitList");
+ traitList.innerHTML="";
+
+ const stage=document.getElementById("stage");
+ stage.querySelectorAll(".trait").forEach(el=>el.remove());
+
+ if(list.length===0){
+
+  traitList.textContent=
+   "Alif mad memiliki karakter khusus sebagai huruf mad dan mengikuti ketebalan atau ketipisan huruf sebelumnya.";
+
+ }else{
+
+  list.forEach(key=>{
+   const item=traits[key];
+   const badge=document.createElement("span");
+   badge.className="badge";
+   badge.textContent=item[1];
+   traitList.appendChild(badge);
+  });
+
+  const mobile=window.innerWidth<=520;
+  const radius=mobile?
+   (window.innerWidth<=370?135:153):190;
+
+  list.forEach((key,j)=>{
+
+   const item=traits[key];
+   const el=document.createElement("div");
+   el.className="trait";
+
+   const ar=document.createElement("span");
+   ar.className="ar arabic";
+   ar.textContent=item[0];
+
+   const strong=document.createElement("strong");
+   strong.textContent=item[1];
+
+   const small=document.createElement("small");
+   small.textContent=item[2];
+
+   el.append(ar,strong,small);
+
+   const angle=(-90+j*(360/list.length))*Math.PI/180;
+
+   el.style.left=
+    `calc(50% + ${Math.cos(angle)*radius}px)`;
+
+   el.style.top=
+    `calc(50% + ${Math.sin(angle)*radius}px)`;
+
+   stage.appendChild(el);
+  });
+ }
+
+ const conditions=getConditions(letter);
+ const conditionList=document.getElementById("conditionList");
+ conditionList.innerHTML="";
+
+ conditions.forEach(item=>{
+
+  const div=document.createElement("div");
+  div.className="condition-item";
+
+  const title=document.createElement("b");
+  title.textContent=item[0]+" — "+item[1];
+
+  const desc=document.createElement("p");
+  desc.textContent=item[2];
+
+  div.append(title,desc);
+  conditionList.appendChild(div);
+ });
+
+ currentPracticeLetter=letter;
+ currentPracticeLevel=1;
+ renderPractice();
+
+ document.getElementById("practiceTip").textContent=x[5];
+ document.getElementById("compare").textContent=x[6];
+
+ changeTab("diagram",document.querySelector(".tab"));
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body>
+</html>
